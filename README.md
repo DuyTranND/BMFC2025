@@ -3,7 +3,10 @@
 A production-ready video analytics system that combines **lane segmentation** and **traffic sign detection** using deep learning.  
 It provides a **FastAPI backend** for scalable REST inference and a **Gradio UI** for visual testing and demonstration.
 
-<img src="pipeline__.png" alt="Pipeline" width="85%"><br> <em>Camera/Video → frames → UMobileViT lane segmentation & YOLO sign detection → annotated video → Gradio UI</em> </p>
+<p align="center">
+    <img src="pipeline__.png" alt="Pipeline" width="85%"><br> 
+    <em>Camera/Video → frames → UMobileViT lane segmentation & YOLO sign detection → annotated video → Gradio UI</em>
+</p>
 
 ---
 
