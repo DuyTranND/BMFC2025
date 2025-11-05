@@ -1,13 +1,23 @@
+import sys
+import os
+
+# === Add src/ and Lane_UMobileViT/ to Python path ===
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SRC_DIR = os.path.join(BASE_DIR, "src")
+LANE_MODEL_DIR = os.path.join(SRC_DIR, "models", "lane_seg", "Lane_UMobileViT")
+sys.path.extend([SRC_DIR, LANE_MODEL_DIR])
+
+# === Now import modules ===
 import gradio as gr
-from model.umobilevit import umobilevit
+from src.models.lane_seg.Lane_UMobileViT.model.umobilevit import umobilevit
 from ultralytics import YOLO
 import numpy as np
 import torch
 import cv2
 import time
-import os
 import tempfile
 import subprocess
+
 
 
 class LaneProcessing:
