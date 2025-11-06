@@ -30,7 +30,7 @@ A production-ready Lane & Sign Detection system with a Gradio UI. Supports lane 
 
 ```
 
-BMFC2025/
+BMFC/
 ├── data/                         
 ├── docs/
 │   └── pipeline.png              # Pipeline diagram
