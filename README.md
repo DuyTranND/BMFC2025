@@ -1,31 +1,15 @@
 # 🚗 Lane & Sign Detection System
 
-A production-ready video analytics system that combines **lane segmentation** and **traffic sign detection** using deep learning.  
-It provides a **FastAPI backend** for scalable REST inference and a **Gradio UI** for visual testing and demonstration.
+A production-ready Lane & Sign Detection system with a Gradio UI. Supports lane segmentation, traffic sign detection, image upload, live webcam, and video file processing.
 
 <p align="center">
-    <img src="pipeline__.png" alt="Pipeline" width="85%"><br> 
+    <img src="docs/pipeline.png" alt="Pipeline" width="85%"><br> 
     <em>Camera/Video → frames → UMobileViT lane segmentation & YOLO sign detection → annotated video → Gradio UI</em>
 </p>
 
 ---
-
-## ✨ Features
-
-- **Dual AI Pipelines**  
-  Run lane segmentation and traffic sign/object detection simultaneously.
-
-- **FastAPI Backend**  
-  RESTful API with endpoints for frame/video inference, returning annotated outputs.
-
-- **Gradio Frontend**  
-  Lightweight web interface for real-time video upload and visual results.
-
-- **UMobileViT + YOLO**  
-  Combines UMobileViT for lane segmentation and YOLO for sign detection.
-
-- **Configurable Thresholds & Overlays**  
-  Adjust transparency, detection confidence, and lane overlay settings.
+## Demo
+[▶ Watch the demo on YouTube](https://youtu.be/4GnE7bSopQA)
 
 ---
 
@@ -46,17 +30,22 @@ It provides a **FastAPI backend** for scalable REST inference and a **Gradio UI*
 
 ```
 
-lane-sign-detection/
-├── pyproject.toml          # Project dependencies and metadata
-├── README.md               # This file
-└── src/
-├── main.py             # FastAPI application (API routes)
-├── processing.py       # Core inference and post-processing logic
-├── app_gradio.py       # Gradio web interface
-├── models/
-│   ├── lane_det/       # UMobileViT lane segmentation model
-│   └── sign_det/       # YOLO detection model
-└── utils/              # Utility functions (drawing, encoding, etc.)
+BMFC2025/
+├── data/                         
+├── docs/
+│   └── pipeline.png              # Pipeline diagram
+├── models/                       # Models weights
+│   ├── best.onnx                 # Checkpoint for sign model
+│   └── best.pth                  # Checkpoint for lane model
+├── src/
+│   ├── models/                   # Code modules (not weight files)
+│   ├── lane_seg/                 # UMobileViT lane segmentation code
+│   └── sign_det/                 # YOLO sign detection code
+├── .gitignore
+├── main.py                       # Entry point to launch the app
+├── README.md
+└── requirements.txt              # Python dependencies
+
 
 ````
 
@@ -64,23 +53,10 @@ lane-sign-detection/
 
 ## 🚀 Usage
 
-### 1. Start the FastAPI Backend
+### 1. Start the Lane & Sign Detection System
 
 ```bash
-uvicorn src.main:app --reload --port 8000
-```
-
-API runs at: [http://127.0.0.1:8000](http://127.0.0.1:8000)
-
-* **Swagger Docs**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-* **Health Check**: [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
-
----
-
-### 2. Start the Gradio Frontend
-
-```bash
-python src/app_gradio.py
+python main.py
 ```
 
 Access at: [http://127.0.0.1:7860](http://127.0.0.1:7860)
@@ -93,10 +69,8 @@ Download your trained models and place them in the `models/` folder:
 
 ```
 models/
-├── lane_det/
-│   └── last.pth
-└── sign_det/
-    └── best.pt
+├── best.onnx
+└── best.pt
 ```
 
 You can swap these with your own models (YOLOv8/YOLOv11, ONNX, TensorRT, etc.)
@@ -107,6 +81,5 @@ Update the model paths in `src/processing.py` accordingly.
 ## 📄 License
 
 MIT License © 2025
-See [LICENSE](LICENSE) for details.
 
 ```

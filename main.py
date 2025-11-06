@@ -431,8 +431,8 @@ def process_video_combined(video_path, lane_weight_path, sign_model_path,
 
 
 # Default paths - UPDATE THESE TO YOUR PATHS
-DEFAULT_LANE_WEIGHT = r"/mnt/e/BMFC2025/bfmc-2025-object-detection/src/models/lane_det/Lane_UMobileViT/weights/bfmc/scale_0.25/2025_03_06_18_17/last.pth"
-DEFAULT_SIGN_MODEL = r"/mnt/e/BMFC2025/bfmc-2025-object-detection/src/models/sign_det/weights/25v8/best.onnx"
+DEFAULT_LANE_WEIGHT = r"models/best.pth"
+DEFAULT_SIGN_MODEL = r"models/best.onnx"
 
 
 # Create Gradio Interface
@@ -517,114 +517,6 @@ with gr.Blocks(title="🚗 Lane & Sign Detection", theme=gr.themes.Soft()) as de
         ],
         outputs=[video_output, stats_output]
     )
-    
-    # Documentation
-    with gr.Accordion("📖 Documentation", open=False):
-        gr.Markdown("""
-        ## How to Use
-        
-        ### 1. Upload Video
-        - Supported formats: `.mp4`, `.avi`, `.mov`, `.mkv`
-        - Recommended: 720p or 1080p resolution
-        
-        ### 2. Configure Models
-        - **Lane Model**: Path to UMobileViT `.pth` weights file
-        - **Sign Model**: Path to YOLO `.onnx` model file
-        - Ensure both paths are correct before processing
-        
-        ### 3. Adjust Parameters (Optional)
-        - **Lane Overlay Transparency**: How visible the lane overlay is (0 = invisible, 1 = fully visible)
-        - **Confidence Threshold**: Minimum confidence for object detection (higher = fewer but more accurate detections)
-        
-        ### 4. Process
-        - Click "Process Video" button
-        - Wait for processing (may take several minutes for long videos)
-        - View and download the result
-        
-        ## Output Features
-        
-        ### Lane Detection
-        - 🔵 **Blue overlay**: Lane lines
-        - 🟡 **Yellow overlay**: Lane area  
-        - 🟢 **Green dot**: Calculated lane center point
-        
-        ### Object Detection
-        - 🔴 **Red bounding boxes**: Detected objects (signs, cars, etc.)
-        - **Labels**: Object class and confidence score
-        
-        ### Information Panel
-        - Top-left corner shows:
-          - Real-time FPS
-          - Current frame / Total frames
-          - Lane center coordinates
-          - Number of objects detected in current frame
-        
-        ## System Requirements
-        
-        ### Hardware
-        - **GPU**: NVIDIA GPU with CUDA support (required)
-        - **VRAM**: Minimum 6GB recommended
-        - **RAM**: Minimum 8GB
-        
-        ### Software
-        - Python 3.8+
-        - PyTorch with CUDA
-        - FFmpeg (for video conversion)
-        - CUDA Toolkit
-        
-        ## Installation
-```bash
-        # Install FFmpeg
-        sudo apt-get update && sudo apt-get install ffmpeg
-        
-        # Verify FFmpeg installation
-        ffmpeg -version
-        
-        # Verify CUDA
-        nvidia-smi
-```
-        
-        ## Troubleshooting
-        
-        ### Video not displaying in browser
-        - **Cause**: FFmpeg not installed or codec incompatibility
-        - **Solution**: Install FFmpeg or download the video file directly
-        
-        ### Out of memory error
-        - **Cause**: Insufficient GPU memory
-        - **Solution**: Process shorter videos or reduce video resolution
-        
-        ### Slow processing
-        - **Cause**: CPU fallback (CUDA not available)
-        - **Solution**: Ensure CUDA is properly installed and GPU is available
-        
-        ### Model not found error
-        - **Cause**: Incorrect model paths
-        - **Solution**: Verify both model paths exist and are accessible
-        
-        ## Performance Tips
-        
-        - **Shorter videos**: Process faster and easier to debug
-        - **Lower resolution**: Faster processing (resize input video before upload)
-        - **Adjust thresholds**: Lower confidence = more detections but slower
-        - **GPU usage**: Ensure no other GPU-intensive processes are running
-        
-        ## Notes
-        
-        - Processing time depends on video length and resolution
-        - Both models run on each frame (GPU-intensive)
-        - Output video maintains original resolution
-        - Lane detection is resized internally to 640x320 for model compatibility
-        """)
-    
-    gr.Markdown("""
-    ---
-    ### 💡 Tips
-    - Start with a short test video (5-10 seconds) to verify everything works
-    - Adjust lane transparency based on video lighting conditions
-    - Lower confidence threshold if missing detections, raise if too many false positives
-    - Download the processed video for best quality viewing
-    """)
 
 
 if __name__ == "__main__":
