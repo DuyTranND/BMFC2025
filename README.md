@@ -80,6 +80,4 @@ Update the model paths in `src/processing.py` accordingly.
 
 ## 📄 License
 
-MIT License © 2025
-
-```
+MIT License
